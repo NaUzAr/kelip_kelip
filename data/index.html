@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KELIP KELIP</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff;
+      min-height: 100vh;
+      padding: 10px
+    }
+
+    .header {
+      text-align: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #333;
+      margin-bottom: 15px
+    }
+
+    .header h1 {
+      font-size: 22px;
+      color: #ff8c00
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1)
+    }
+
+    .card h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center
+    }
+
+    .row label {
+      min-width: 70px;
+      font-size: 11px;
+      color: #aaa
+    }
+
+    .row input,
+    .row select {
+      flex: 1
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 60px;
+      padding: 10px 5px;
+      border: none;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .btn:active {
+      transform: scale(0.95)
+    }
+
+    .btn-orange {
+      background: #ff8c00;
+      color: #fff
+    }
+
+    .btn-red {
+      background: #ff3333;
+      color: #fff
+    }
+
+    .btn-blue {
+      background: #3366ff;
+      color: #fff
+    }
+
+    .btn-gray {
+      background: #444;
+      color: #fff
+    }
+
+    .btn-green {
+      background: #33cc66;
+      color: #fff
+    }
+
+    .btn-purple {
+      background: #9933ff;
+      color: #fff
+    }
+
+    .btn-teal {
+      background: #00bcd4;
+      color: #fff
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+      background: #444;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease
+    }
+
+    .status-indicator.on {
+      background: #4caf50;
+      box-shadow: 0 0 10px #4caf50
+    }
+
+    .test-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      margin-bottom: 8px
+    }
+
+    .test-row label {
+      font-size: 13px;
+      display: flex;
+      align-items: center
+    }
+
+    .test-btn {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s
+    }
+
+    .test-btn.off {
+      background: #444;
+      color: #fff
+    }
+
+    .test-btn.on {
+      background: #4caf50;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.5)
+    }
+
+    .test-mode-badge {
+      background: #ff9800;
+      color: #000;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: bold;
+      margin-left: 8px;
+      animation: pulse 1.5s infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.6
+      }
+    }
+
+    .all-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .slider {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #333;
+      -webkit-appearance: none
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #3366ff;
+      cursor: pointer
+    }
+
+    select {
+      padding: 8px;
+      border-radius: 6px;
+      background: #333;
+      color: #fff;
+      border: none;
+      font-size: 11px
+    }
+
+    .color-picker {
+      width: 100%;
+      height: 40px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      padding: 0
+    }
+
+    .tabs {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      background: #333;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px
+    }
+
+    .tab.active {
+      background: #3366ff
+    }
+
+    .tab-content {
+      display: none
+    }
+
+    .tab-content.active {
+      display: block
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 12px;
+      background: #33cc66;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 8px;
+      background: #333;
+      border: 1px solid #444;
+      border-radius: 6px;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.2s
+    }
+
+    .mode-btn.active {
+      background: #3366ff;
+      border-color: #3366ff
+    }
+
+    .color-mode {
+      display: none
+    }
+
+    .color-mode.active {
+      display: block
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #666, transparent);
+      margin: 15px 0 10px
+    }
+
+    .effect-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-top: 8px
+    }
+
+    .effect-btn {
+      padding: 8px 3px;
+      font-size: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer
+    }
+
+    .effect-btn.active {
+      background: #3366ff;
+      border-color: #3366ff
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>🏍️ KELIP KELIP</h1>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="showTab(0)">🔶 Sein</div>
+    <div class="tab" onclick="showTab(1)">🔴 Rem</div>
+    <div class="tab" onclick="showTab(2)">😈 Devil</div>
+    <div class="tab" onclick="showTab(3)">🧪 Test</div>
+  </div>
+
+  <!-- SEIN TAB -->
+  <div class="tab-content active" id="tab0">
+    <div class="card">
+      <h3>🔶 Kontrol Sein</h3>
+      <div class="btn-group">
+        <button class="btn btn-orange" onclick="sein('kanan')">Kanan</button>
+        <button class="btn btn-orange" onclick="sein('kiri')">Kiri</button>
+        <button class="btn btn-orange" onclick="sein('hazard')">Hazard</button>
+        <button class="btn btn-gray" onclick="sein('off')">OFF</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>⚡ Mode Aktif</h3>
+      <div class="row">
+        <label>Brightness</label>
+        <input type="range" class="slider" id="seinBri" min="0" max="255" value="200"
+          oninput="api('/sein/bri?v='+this.value);document.getElementById('seinBriVal').textContent=this.value">
+        <span id="seinBriVal" style="width:30px;text-align:right">200</span>
+      </div>
+      <div class="row">
+        <label>Efek</label>
+        <select id="seinFx" onchange="api('/sein/fx?v='+this.value)">
+          <option value="0">Scanner</option>
+          <option value="1">Larson Scanner</option>
+          <option value="2">Theater Chase</option>
+          <option value="3">Color Wipe</option>
+          <option value="4">Blink</option>
+          <option value="5">Running Lights</option>
+          <option value="6">Fade</option>
+          <option value="7">Breath</option>
+          <option value="8">Chase Rainbow</option>
+          <option value="9">Comet</option>
+          <option value="10">Meteor</option>
+          <option value="11">Meteor Smooth</option>
+          <option value="12">Twinkle</option>
+          <option value="13">Sparkle</option>
+          <option value="14">Dissolve</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>Speed</label>
+        <input type="range" class="slider" min="0" max="255" value="128" oninput="api('/sein/spd?v='+this.value)">
+      </div>
+      <label style="font-size:11px;color:#aaa;margin:10px 0 5px;display:block">Mode Warna</label>
+      <div class="mode-switch">
+        <button class="mode-btn active" onclick="switchColorMode('sein','solid')">🎨 Warna Solid</button>
+        <button class="mode-btn" onclick="switchColorMode('sein','palette')">🌈 Palette</button>
+      </div>
+      <div class="color-mode active" id="seinSolid">
+        <input type="color" class="color-picker" id="seinCol" value="#ff8000"
+          onchange="api('/sein/col?c='+this.value.substring(1))">
+      </div>
+      <div class="color-mode" id="seinPalette">
+        <select style="width:100%;padding:10px" onchange="api('/sein/pal?v='+this.value)">
+          <option value="0">Rainbow</option>
+          <option value="1">Rainbow Stripe</option>
+          <option value="2">Cloud</option>
+          <option value="3">Party</option>
+          <option value="4">Lava</option>
+          <option value="5">Ocean</option>
+          <option value="6">Forest</option>
+          <option value="7">Heat</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>💤 Mode Idle (Saat OFF)</h3>
+      <div class="row">
+        <label>Brightness</label>
+        <input type="range" class="slider" id="seinIdleBri" min="0" max="100" value="30"
+          oninput="api('/sein/idle/bri?v='+this.value);document.getElementById('seinIdleBriVal').textContent=this.value">
+        <span id="seinIdleBriVal" style="width:30px;text-align:right">30</span>
+      </div>
+      <div class="row">
+        <label>Efek Idle</label>
+        <select id="seinIdleFx" onchange="api('/sein/idle/fx?v='+this.value)">
+          <option value="0">Static Dim</option>
+          <option value="1">Breathing</option>
+          <option value="2">Fade</option>
+          <option value="3">Twinkle</option>
+          <option value="4">Sparkle</option>
+          <option value="5">Running Lights</option>
+          <option value="6">Glitter</option>
+          <option value="7">Rainbow</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- REM TAB -->
+  <div class="tab-content" id="tab1">
+    <div class="card">
+      <h3>⚡ Mode Aktif (Rem Aktif)</h3>
+      <div class="row">
+        <label>Brightness</label>
+        <input type="range" class="slider" id="remBri" min="0" max="255" value="200"
+          oninput="api('/rem/bri?v='+this.value);document.getElementById('remBriVal').textContent=this.value">
+        <span id="remBriVal" style="width:30px;text-align:right">200</span>
+      </div>
+      <div class="row">
+        <label>Efek</label>
+        <select id="remFx" onchange="api('/rem/fx?v='+this.value)">
+          <option value="0">Solid</option>
+          <option value="1">Breathing</option>
+          <option value="2">Strobe (Fast)</option>
+          <option value="3">Blink</option>
+          <option value="4">Fade</option>
+          <option value="5">Sparkle</option>
+          <option value="6">Glitter</option>
+          <option value="7">Scanner</option>
+          <option value="8">Larson Scanner</option>
+          <option value="9">Theater Chase</option>
+          <option value="10">Running Lights</option>
+          <option value="11">Comet</option>
+          <option value="12">Meteor</option>
+          <option value="13">Twinkle</option>
+          <option value="14">Dissolve</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>Speed</label>
+        <input type="range" class="slider" min="0" max="255" value="128" oninput="api('/rem/spd?v='+this.value)">
+      </div>
+      <label style="font-size:11px;color:#aaa;margin:10px 0 5px;display:block">Mode Warna</label>
+      <div class="mode-switch">
+        <button class="mode-btn active" onclick="switchColorMode('rem','solid')">🎨 Warna Solid</button>
+        <button class="mode-btn" onclick="switchColorMode('rem','palette')">🌈 Palette</button>
+      </div>
+      <div class="color-mode active" id="remSolid">
+        <input type="color" class="color-picker" id="remCol" value="#ff0000"
+          onchange="api('/rem/col?c='+this.value.substring(1))">
+      </div>
+      <div class="color-mode" id="remPalette">
+        <select style="width:100%;padding:10px" onchange="api('/rem/pal?v='+this.value)">
+          <option value="0">Rainbow</option>
+          <option value="4">Lava</option>
+          <option value="7">Heat</option>
+          <option value="3">Party</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>💤 Mode Idle (Rem OFF)</h3>
+      <div class="row">
+        <label>Brightness</label>
+        <input type="range" class="slider" id="remIdleBri" min="0" max="100" value="30"
+          oninput="api('/rem/idle/bri?v='+this.value);document.getElementById('remIdleBriVal').textContent=this.value">
+        <span id="remIdleBriVal" style="width:30px;text-align:right">30</span>
+      </div>
+      <div class="row">
+        <label>Efek Idle</label>
+        <select id="remIdleFx" onchange="api('/rem/idle/fx?v='+this.value)">
+          <option value="0">Static Dim</option>
+          <option value="1">Breathing</option>
+          <option value="2">Fade</option>
+          <option value="3">Twinkle</option>
+          <option value="4">Sparkle</option>
+          <option value="5">Running Lights</option>
+          <option value="6">Glitter</option>
+          <option value="7">Rainbow</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEVIL TAB -->
+  <div class="tab-content" id="tab2">
+    <div class="card">
+      <h3>😈 Pengaturan Devil</h3>
+      <div class="row">
+        <label>Brightness</label>
+        <input type="range" class="slider" id="devilBri" min="0" max="255" value="200"
+          oninput="api('/devil/bri?v='+this.value);document.getElementById('devilBriVal').textContent=this.value">
+        <span id="devilBriVal" style="width:30px;text-align:right">200</span>
+      </div>
+      <div class="row">
+        <label>Speed</label>
+        <input type="range" class="slider" min="0" max="255" value="128" oninput="api('/devil/spd?v='+this.value)">
+      </div>
+      <label style="font-size:11px;color:#aaa;margin:10px 0 5px;display:block">Mode Warna</label>
+      <div class="mode-switch">
+        <button class="mode-btn active" onclick="switchColorMode('devil','solid')">🎨 Warna Solid</button>
+        <button class="mode-btn" onclick="switchColorMode('devil','palette')">🌈 Palette</button>
+      </div>
+      <div class="color-mode active" id="devilSolid">
+        <input type="color" class="color-picker" id="devilCol" value="#0000ff"
+          onchange="api('/devil/col?c='+this.value.substring(1))">
+      </div>
+      <div class="color-mode" id="devilPalette">
+        <select style="width:100%;padding:10px" onchange="api('/devil/pal?v='+this.value)">
+          <option value="0">Rainbow</option>
+          <option value="1">Rainbow Stripe</option>
+          <option value="2">Cloud</option>
+          <option value="3">Party</option>
+          <option value="4">Lava</option>
+          <option value="5">Ocean</option>
+          <option value="6">Forest</option>
+          <option value="7">Heat</option>
+        </select>
+      </div>
+      <label style="font-size:11px;color:#aaa;margin:12px 0 5px;display:block">Pilih Efek (26 Preset)</label>
+      <div class="effect-grid" id="fxGrid"></div>
+    </div>
+  </div>
+
+  <!-- TEST MODE TAB -->
+  <div class="tab-content" id="tab3">
+    <div class="card">
+      <h3>🧪 Test Mode <span id="testBadge" class="test-mode-badge" style="display:none">AKTIF</span></h3>
+      <p style="font-size:11px;color:#888;margin-bottom:12px">Simulasi input tanpa switch fisik. Berguna untuk testing
+        efek dan konfigurasi.</p>
+
+      <div class="test-row">
+        <label><span class="status-indicator" id="statusSeinKanan"></span>Sein Kanan</label>
+        <button class="test-btn off" id="btnSeinKanan" onclick="toggleTest('seinKanan')">OFF</button>
+      </div>
+
+      <div class="test-row">
+        <label><span class="status-indicator" id="statusSeinKiri"></span>Sein Kiri</label>
+        <button class="test-btn off" id="btnSeinKiri" onclick="toggleTest('seinKiri')">OFF</button>
+      </div>
+
+      <div class="test-row">
+        <label><span class="status-indicator" id="statusHazard"></span>Hazard</label>
+        <button class="test-btn off" id="btnHazard" onclick="toggleTest('hazard')">OFF</button>
+      </div>
+
+      <div class="test-row">
+        <label><span class="status-indicator" id="statusRem"></span>Rem</label>
+        <button class="test-btn off" id="btnRem" onclick="toggleTest('rem')">OFF</button>
+      </div>
+
+      <div class="all-btns">
+        <button class="btn btn-teal" style="flex:1" onclick="allTestOn()">🔆 Semua ON</button>
+        <button class="btn btn-gray" style="flex:1" onclick="allTestOff()">⭕ Semua OFF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Status Realtime</h3>
+      <div
+        style="font-size:12px;color:#aaa;padding:8px;background:rgba(0,0,0,0.2);border-radius:6px;font-family:monospace"
+        id="statusLog">
+        Menunggu data...
+      </div>
+      <button class="btn btn-blue" style="width:100%;margin-top:10px" onclick="refreshStatus()">🔄 Refresh
+        Status</button>
+    </div>
+  </div>
+
+  <button class="save-btn" onclick="api('/save')">💾 Simpan Pengaturan</button>
+
+  <script>
+    const fx = ['Static', 'Blink', 'Breath', 'Fade', 'Strobe', 'Rainbow', 'Rainbow Cycle', 'Palette', 'Colorwaves', 'BPM',
+      'Wipe', 'Theater', 'Running', 'Chase', 'Scan', 'Larson', 'Sparkle', 'Twinkle', 'Glitter', 'Dissolve',
+      'Fire', 'Meteor', 'Meteor2', 'Comet', 'Juggle', 'Sinelon'];
+    const grid = document.getElementById('fxGrid');
+    let curFx = 5;
+    fx.forEach((n, i) => {
+      const b = document.createElement('button');
+      b.className = 'effect-btn' + (i == curFx ? ' active' : '');
+      b.textContent = n;
+      b.onclick = () => {
+        document.querySelectorAll('.effect-btn').forEach((x, j) => x.classList.toggle('active', j == i));
+        curFx = i;
+        api('/devil/fx?v=' + i);
+      };
+      grid.appendChild(b);
+    });
+
+    function showTab(n) {
+      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i == n));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i == n));
+    }
+
+    function switchColorMode(output, mode) {
+      const btns = document.querySelectorAll(`#tab${output == 'sein' ? 0 : output == 'rem' ? 1 : 2} .mode-btn`);
+      btns[0].classList.toggle('active', mode == 'solid');
+      btns[1].classList.toggle('active', mode == 'palette');
+      document.getElementById(output + 'Solid').classList.toggle('active', mode == 'solid');
+      document.getElementById(output + 'Palette').classList.toggle('active', mode == 'palette');
+    }
+
+    function api(u) { fetch(u).catch(e => console.error(e)) }
+    function sein(m) { api('/sein?m=' + m) }
+
+    // Test Mode functions
+    let testState = {
+      seinKanan: false,
+      seinKiri: false,
+      hazard: false,
+      rem: false
+    };
+
+    function toggleTest(key) {
+      testState[key] = !testState[key];
+      updateTestUI();
+      sendTestState();
+    }
+
+    function allTestOn() {
+      testState.seinKanan = true;
+      testState.seinKiri = true;
+      testState.hazard = true;
+      testState.rem = true;
+      updateTestUI();
+      sendTestState();
+    }
+
+    function allTestOff() {
+      testState.seinKanan = false;
+      testState.seinKiri = false;
+      testState.hazard = false;
+      testState.rem = false;
+      updateTestUI();
+      sendTestState();
+    }
+
+    function updateTestUI() {
+      const anyOn = Object.values(testState).some(v => v);
+      document.getElementById('testBadge').style.display = anyOn ? 'inline' : 'none';
+
+      ['seinKanan', 'seinKiri', 'hazard', 'rem'].forEach(key => {
+        const btn = document.getElementById('btn' + key.charAt(0).toUpperCase() + key.slice(1));
+        const status = document.getElementById('status' + key.charAt(0).toUpperCase() + key.slice(1));
+        if (testState[key]) {
+          btn.textContent = 'ON';
+          btn.classList.remove('off');
+          btn.classList.add('on');
+          status.classList.add('on');
+        } else {
+          btn.textContent = 'OFF';
+          btn.classList.remove('on');
+          btn.classList.add('off');
+          status.classList.remove('on');
+        }
+      });
+    }
+
+    function sendTestState() {
+      const params = new URLSearchParams();
+      params.set('sk', testState.seinKanan ? 1 : 0);
+      params.set('sl', testState.seinKiri ? 1 : 0);
+      params.set('hz', testState.hazard ? 1 : 0);
+      params.set('rm', testState.rem ? 1 : 0);
+      fetch('/test?' + params.toString()).catch(e => console.error(e));
+    }
+
+    function refreshStatus() {
+      fetch('/status')
+        .then(r => r.json())
+        .then(data => {
+          testState.seinKanan = data.sk == 1;
+          testState.seinKiri = data.sl == 1;
+          testState.hazard = data.hz == 1;
+          testState.rem = data.rm == 1;
+          updateTestUI();
+
+          document.getElementById('statusLog').innerHTML =
+            '🔶 Sein Kanan: ' + (data.sk ? '<span style="color:#4caf50">ON</span>' : '<span style="color:#f44336">OFF</span>') + '<br>' +
+            '🔶 Sein Kiri: ' + (data.sl ? '<span style="color:#4caf50">ON</span>' : '<span style="color:#f44336">OFF</span>') + '<br>' +
+            '⚠️ Hazard: ' + (data.hz ? '<span style="color:#4caf50">ON</span>' : '<span style="color:#f44336">OFF</span>') + '<br>' +
+            '🔴 Rem: ' + (data.rm ? '<span style="color:#4caf50">ON</span>' : '<span style="color:#f44336">OFF</span>') + '<br>' +
+            '<span style="color:#666">Updated: ' + new Date().toLocaleTimeString() + '</span>';
+        })
+        .catch(e => {
+          document.getElementById('statusLog').textContent = 'Error: ' + e;
+        });
+    }
+
+    // Auto refresh status when Test tab is active
+    setInterval(() => {
+      if (document.getElementById('tab3').classList.contains('active')) {
+        refreshStatus();
+      }
+    }, 2000);
+  </script>
+</body>
+
+</html>
